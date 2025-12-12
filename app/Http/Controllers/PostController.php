@@ -35,7 +35,7 @@ class PostController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'body' => 'required|string',
+            'body' => 'nullable|string|required_without:pdf_file',
             'excerpt' => 'nullable|string',
             'category_id' => 'required|exists:categories,id',
             'featured_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -43,6 +43,7 @@ class PostController extends Controller
             'is_pinned' => 'nullable|boolean',
             'order' => 'nullable|integer|min:0',
             'published_at' => 'nullable|date',
+            'pdf_file' => 'nullable|file|mimes:pdf|max:20480',
         ]);
 
         $post = new Post();
@@ -54,6 +55,14 @@ class PostController extends Controller
         $post->is_pinned = $request->has('is_pinned') ? (bool)$request->is_pinned : false;
         $post->order = $request->input('order', 0);
 
+        if (empty($post->excerpt)) {
+            $post->excerpt = Str::limit($post->title, 120);
+        }
+
+        if (empty($post->excerpt)) {
+            $post->excerpt = Str::limit($post->title, 120);
+        }
+
         // Handle published_at date
         if ($request->status == 'published') {
             $post->published_at = $request->published_at ?? now();
@@ -63,6 +72,11 @@ class PostController extends Controller
         if ($request->hasFile('featured_image')) {
             $imagePath = $request->file('featured_image')->store('posts', 'public');
             $post->featured_image = $imagePath;
+        }
+
+        if ($request->hasFile('pdf_file')) {
+            $pdfPath = $request->file('pdf_file')->store('posts/pdfs', 'public');
+            $post->pdf_path = $pdfPath;
         }
 
         $post->save();
@@ -95,7 +109,7 @@ class PostController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'body' => 'required|string',
+            'body' => 'nullable|string|required_without:pdf_file',
             'excerpt' => 'nullable|string',
             'category_id' => 'required|exists:categories,id',
             'featured_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -103,6 +117,8 @@ class PostController extends Controller
             'is_pinned' => 'nullable|boolean',
             'order' => 'nullable|integer|min:0',
             'published_at' => 'nullable|date',
+            'pdf_file' => 'nullable|file|mimes:pdf|max:20480',
+            'remove_pdf' => 'nullable|boolean',
         ]);
 
         $post->title = $request->title;
@@ -129,6 +145,20 @@ class PostController extends Controller
             $post->featured_image = $imagePath;
         }
 
+        if ($request->boolean('remove_pdf') && $post->pdf_path) {
+            Storage::disk('public')->delete($post->pdf_path);
+            $post->pdf_path = null;
+        }
+
+        if ($request->hasFile('pdf_file')) {
+            if ($post->pdf_path) {
+                Storage::disk('public')->delete($post->pdf_path);
+            }
+
+            $pdfPath = $request->file('pdf_file')->store('posts/pdfs', 'public');
+            $post->pdf_path = $pdfPath;
+        }
+
         $post->save();
 
         return redirect()->route('admin.posts.index')
@@ -143,6 +173,10 @@ class PostController extends Controller
         // Delete featured image if exists
         if ($post->featured_image) {
             Storage::disk('public')->delete($post->featured_image);
+        }
+
+        if ($post->pdf_path) {
+            Storage::disk('public')->delete($post->pdf_path);
         }
 
         $post->delete();

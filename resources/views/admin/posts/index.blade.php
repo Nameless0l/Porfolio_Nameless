@@ -44,7 +44,12 @@
                                             </div>
                                         @endif
                                         <div class="ml-4">
-                                            <div class="text-sm font-medium text-gray-900">{{ $post->title }}</div>
+                                            <div class="text-sm font-medium text-gray-900 flex items-center gap-2">
+                                                <span>{{ $post->title }}</span>
+                                                @if($post->pdf_path)
+                                                    <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700">PDF</span>
+                                                @endif
+                                            </div>
                                             <div class="text-sm text-gray-500 truncate" style="max-width: 300px;">{{ $post->excerpt }}</div>
                                         </div>
                                     </div>

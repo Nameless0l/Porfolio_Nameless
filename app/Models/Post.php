@@ -17,6 +17,7 @@ class Post extends Model
         'excerpt',
         'category_id',
         'featured_image',
+        'pdf_path',
         'status',
         'is_pinned',
         'order',
@@ -46,7 +47,12 @@ class Post extends Model
     {
         $this->attributes['body'] = $value;
 
-        if (!isset($this->attributes['excerpt'])) {
+        if (is_null($value)) {
+            $this->attributes['read_time'] = null;
+            return;
+        }
+
+        if (!isset($this->attributes['excerpt']) || is_null($this->attributes['excerpt'])) {
             $this->attributes['excerpt'] = Str::limit(strip_tags($value), 150);
         }
 
@@ -75,5 +81,11 @@ class Post extends Model
     public function getUrlAttribute()
     {
         return route('blog.show', $this->slug);
+    }
+
+    // Get public URL for attached PDF
+    public function getPdfUrlAttribute()
+    {
+        return $this->pdf_path ? asset('storage/' . $this->pdf_path) : null;
     }
 }

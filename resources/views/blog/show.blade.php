@@ -233,36 +233,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3 class="h3 service-title blog-detail-gold">{{ $post->title }}</h3>
         <section class="blog-detail">
           <li class="blog-post-item">
-            <a href="#">
-              <figure class="blog-banner-box">
-                @if($post->featured_image)
-                  <img src="{{ asset('storage/' . $post->featured_image) }}" alt="{{ $post->title }}" loading="lazy">
-                @else
-                  <img src="{{asset('assets/images/téléchargement.png')}}" alt="{{ $post->title }}" loading="lazy">
-                @endif
-              </figure>
-            </a>
-            <a href="#">
-              <div class="blog-content">
+            <div class="blog-content">
 
-                <div class="blog-meta">
-                  <p class="blog-category">{{ $post->category ? $post->category->name : 'Non catégorisé' }}</p>
+              <div class="blog-meta">
+                <p class="blog-category">{{ $post->category ? $post->category->name : 'Non catégorisé' }}</p>
 
-                  <span class="dot"></span>
+                <span class="dot"></span>
 
-                  <time datetime="{{ $post->published_at ? $post->published_at->format('Y-m-d') : '' }}">
-                    {{ $post->published_at ? $post->published_at->format('F d, Y') : 'Date non définie' }}
-                  </time>
+                <time datetime="{{ $post->published_at ? $post->published_at->format('Y-m-d') : '' }}">
+                  {{ $post->published_at ? $post->published_at->format('F d, Y') : 'Date non définie' }}
+                </time>
+              </div>
+
+              @if($post->pdf_path)
+                <div class="mt-4 pdf-viewer">
+                  <div style="position: relative; padding-top: 56.25%; height: 0; overflow: hidden; border: 1px solid #e5e7eb; border-radius: 8px;">
+                    <iframe src="{{ $post->pdf_url }}#view=FitH" title="Lecture PDF" style="border: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;" allowfullscreen></iframe>
+                  </div>
                 </div>
-
+              @else
+                <figure class="blog-banner-box">
+                  @if($post->featured_image)
+                    <img src="{{ asset('storage/' . $post->featured_image) }}" alt="{{ $post->title }}" loading="lazy">
+                  @else
+                    <img src="{{asset('assets/images/téléchargement.png')}}" alt="{{ $post->title }}" loading="lazy">
+                  @endif
+                </figure>
                 <div class="blog-text">
                   {!! $post->body !!}
                 </div>
-              </div>
-            </a>
+              @endif
+            </div>
           </li>
-        </section>
 
+        </section>
+        @if ($post->pdf_path)
+        <div class="mt-4 pdf-actions">
+                  <a class="btn-gold" href="{{ $post->pdf_url }}" target="_blank">Ouvrir dans un nouvel onglet</a>
+                  <a class="btn-gold-outline" href="{{ $post->pdf_url }}" download>Télécharger le PDF</a>
+                </div>
+        @endif
       </article>
 
 
@@ -277,7 +287,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15923.024233880169!2d11.4999684!3d3.8624388!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bcf1cb1ad8e11%3A0xc55007018088e100!2sMbassi%20Ewolo%20Loic%20Aron!5e0!3m2!1sfr!2scm!4v1707915773790!5m2!1sfr!2scm" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </figure>
         </section>
-
 
     </article>
     </div>

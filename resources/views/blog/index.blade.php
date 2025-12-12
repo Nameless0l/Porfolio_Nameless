@@ -180,7 +180,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             @if(isset($posts) && count($posts) > 0)
               @foreach($posts as $post)
                 <li class="blog-post-item">
-                  <a href="{{ route('blog.show', $post->slug) }}">
+                  <a href="{{ route('blog.show', $post->slug) }}" class="post-link" data-has-pdf="{{ $post->pdf_path ? 'true' : 'false' }}" data-pdf-url="{{ $post->pdf_path ? $post->pdf_url : '' }}">
                     <figure class="blog-banner-box">
                       @if($post->featured_image)
                         <img src="{{ asset('storage/' . $post->featured_image) }}" alt="{{ $post->title }}" loading="lazy">
@@ -194,6 +194,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <span class="dot"></span>
                         <time datetime="{{ $post->published_at->format('Y-m-d') }}">{{ $post->published_at->format('F d, Y') }}</time>
                       </div>
+                      @if($post->pdf_path)
+                        <div class="mt-1">
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700">PDF</span>
+                        </div>
+                      @endif
                       <h3 class="h3 blog-item-title">{{ $post->title }}</h3>
                       <p class="blog-text">
                         {{ $post->excerpt }} <code class="blog-detail-gold">voir plus</code>
@@ -227,5 +232,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script src="{{asset('assets/js/script.js')}}"></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    // Redirect to PDF on mobile for posts with PDF
+    document.addEventListener('DOMContentLoaded', function() {
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+      if (isMobile) {
+        const postLinks = document.querySelectorAll('.post-link');
+        postLinks.forEach(link => {
+          if (link.dataset.hasPdf === 'true' && link.dataset.pdfUrl) {
+            link.addEventListener('click', function(e) {
+              e.preventDefault();
+              window.open(link.dataset.pdfUrl, '_blank');
+            });
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>

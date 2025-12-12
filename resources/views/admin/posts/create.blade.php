@@ -60,6 +60,30 @@
                 </div>
 
                 <div>
+                    <label for="pdf_file" class="block text-sm font-medium text-gray-700">Fichier PDF (optionnel)</label>
+                    <p class="text-xs text-gray-500 mt-1">Ajoutez un PDF si l'article est un document. Le contenu ou le PDF doit être présent.</p>
+                    <div class="mt-2 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                        <div class="space-y-1 text-center">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M12 8h16l8 8v20a4 4 0 01-4 4H12a4 4 0 01-4-4V12a4 4 0 014-4z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M28 8v8h8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <div class="flex text-sm text-gray-600">
+                                <label for="pdf-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
+                                    <span>Télécharger un PDF</span>
+                                    <input id="pdf-upload" name="pdf_file" type="file" accept="application/pdf" class="sr-only">
+                                </label>
+                                <p class="pl-1">ou glisser-déposer</p>
+                            </div>
+                            <p class="text-xs text-gray-500">PDF jusqu'à 20MB</p>
+                        </div>
+                    </div>
+                    @error('pdf_file')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
                     <label for="status" class="block text-sm font-medium text-gray-700">Statut</label>
                     <select name="status" id="status"
                         class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"

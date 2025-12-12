@@ -1195,6 +1195,52 @@ main {
     border: none;
     filter: grayscale(1) invert(1);
   }
+  .pdf-viewer iframe {
+    filter: none !important;
+    background: #fff;
+  }
+
+  .pdf-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pdf-actions .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    background: var(--vegas-gold);
+    color: var(--smoky-black);
+    border: 1px solid transparent;
+    transition: var(--transition-1);
+  }
+
+  .pdf-actions .btn-gold:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  .pdf-actions .btn-gold-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--vegas-gold);
+    border: 1px solid var(--vegas-gold);
+    transition: var(--transition-1);
+  }
+
+  .pdf-actions .btn-gold-outline:hover {
+    background: rgba(206, 186, 133, 0.12);
+    transform: translateY(-1px);
+  }
 /*Fin blog*/
 .contact-form { margin-bottom: 10px; }
 
