@@ -56,9 +56,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('skills', App\Http\Controllers\SkillController::class);
         Route::resource('experiences', App\Http\Controllers\ExperienceController::class);
         Route::resource('services', App\Http\Controllers\ServiceController::class);
+        Route::resource('awards', App\Http\Controllers\AwardController::class);
 
         // Tri des services
         Route::post('services/{service}/move', [App\Http\Controllers\ServiceController::class, 'move'])->name('services.move');
+        
+        // Tri des distinctions
+        Route::post('awards/{award}/move', [App\Http\Controllers\AwardController::class, 'move'])->name('awards.move');
 
         // Paramètres About Me
         Route::get('about-settings', [App\Http\Controllers\AboutSettingsController::class, 'edit'])->name('about-settings.edit');

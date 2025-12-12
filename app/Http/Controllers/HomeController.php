@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use App\Models\Skill;
+use App\Models\Award;
 use App\Models\Service;
 use App\Models\Project;
 use App\Models\Category;
@@ -38,12 +39,12 @@ class HomeController extends Controller
             'work' => Experience::ofType('work')->ordered()->get(),
             'education' => Experience::ofType('education')->ordered()->get(),
         ];
-
-        // Récupère les articles publiés (le scope published() gère déjà l'ordre correct)
         $recentPosts = Post::published()->get();
 
-        // Récupère les services actifs
         $services = Service::active()->ordered()->get();
+
+        $awards = Award::ordered()->get();
+        $featuredAwards = Award::featured()->ordered()->get();
 
         return view('home', compact(
             'projects',
@@ -51,10 +52,11 @@ class HomeController extends Controller
             'skillsByCategory',
             'experiences',
             'recentPosts',
-            'services'
+            'services',
+            'awards',
+            'featuredAwards'
         ));
     }
-
     /**
      * Formate le nom du type de projet pour l'affichage
      */
@@ -64,14 +66,12 @@ class HomeController extends Controller
             'personal' => 'Personnel',
             'professional' => 'Professionnel',
             'academic' => 'Académique',
-            'web' => 'Développement Web',
-            'mobile' => 'Développement Mobile',
+            'web & mobile' => 'Développement Web & Mobile',
             'ai' => 'Intelligence Artificielle',
             'data' => 'Science des Données',
             'design' => 'Design',
             'other' => 'Autre'
         ];
-
         return $types[$type] ?? ucfirst($type);
     }
 }

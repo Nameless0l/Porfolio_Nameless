@@ -139,7 +139,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           </li>
 
-          <li class="contact-item">
+          {{-- <li class="contact-item">
 
             <div class="icon-box">
               <ion-icon name="calendar-outline"></ion-icon>
@@ -151,7 +151,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <time datetime="{{ $personalSettings['owner_birthday'] ?? 'October 09, 2001' }}">{{ $personalSettings['owner_birthday'] ?? 'October 09, 2001' }}</time>
             </div>
 
-          </li>
+          </li> --}}
 
           <li class="contact-item">
 
@@ -637,6 +637,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </ol>
 
           </section>
+
+        <!-- Awards & Distinctions Section -->
+        @if(isset($awards) && count($awards) > 0)
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="trophy-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Distinctions & Récompenses</h3>
+          </div>
+
+          <ol class="timeline-list">
+            @foreach($awards as $award)
+              <li class="timeline-item">
+                <h4 class="h4 timeline-item-title">
+                  @if($award->is_featured)
+                    <ion-icon name="star" style="color: #ffdb70; font-size: 1.2rem; vertical-align: middle;"></ion-icon>
+                  @endif
+                  {{ $award->title }}
+                </h4>
+                <h5 class="h5">{{ $award->organization }}</h5>
+                <span>
+                  {{ $award->awarded_at->format('F Y') }}
+                  @if($award->location)
+                    • {{ $award->location }}
+                  @endif
+                </span>
+                @if($award->description)
+                  <p class="timeline-text">
+                    {{ $award->description }}
+                  </p>
+                @endif
+                @if($award->url)
+                  <a href="{{ $award->url }}" target="_blank" class="timeline-link" style="color: #ffdb70; text-decoration: none; font-size: 0.9rem;">
+                    <ion-icon name="link-outline" style="vertical-align: middle;"></ion-icon>
+                    En savoir plus
+                  </a>
+                @endif
+              </li>
+            @endforeach
+          </ol>
+
+        </section>
+        @endif
 
         <section class="skill">
 

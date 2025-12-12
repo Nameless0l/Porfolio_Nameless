@@ -30,6 +30,11 @@
                         <option value="personal" {{ old('type', $project->type) == 'personal' ? 'selected' : '' }}>Personnel</option>
                         <option value="professional" {{ old('type', $project->type) == 'professional' ? 'selected' : '' }}>Professionnel</option>
                         <option value="academic" {{ old('type', $project->type) == 'academic' ? 'selected' : '' }}>Académique</option>
+                        <option value="web & mobile" {{ old('type', $project->type) == 'web & mobile' ? 'selected' : '' }}>Web & Mobile</option>
+                        <option value="ai" {{ old('type') == 'ai' ? 'selected' : '' }}>Intelligence Artificielle</option>
+                        <option value="data" {{ old('type') == 'data' ? 'selected' : '' }}>Science des Données</option>
+                        <option value="design" {{ old('type') == 'design' ? 'selected' : '' }}>Design</option>
+                        <option value="other" {{ old('type') == 'other' ? 'selected' : '' }}>Autre</option>
                     </select>
                     @error('type')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>

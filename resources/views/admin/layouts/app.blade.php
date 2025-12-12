@@ -83,6 +83,12 @@
                             <span :class="sidebarOpen ? 'block' : 'hidden'" class="ml-2">Expériences</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="{{ route('admin.awards.index') }}" class="flex items-center py-3 px-4 hover:bg-gray-700 {{ request()->routeIs('admin.awards.*') ? 'sidebar-active' : '' }}">
+                            <i class="fa-solid fa-trophy w-6"></i>
+                            <span :class="sidebarOpen ? 'block' : 'hidden'" class="ml-2">Distinctions</span>
+                        </a>
+                    </li>
                     <li class="mt-4 border-t border-gray-700 pt-4">
                         <p :class="sidebarOpen ? 'block' : 'hidden'" class="px-4 text-xs text-gray-400 uppercase tracking-wider mb-2">Blog</p>
                     </li>
