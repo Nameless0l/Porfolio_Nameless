@@ -864,7 +864,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               @if(isset($recentPosts) && count($recentPosts) > 0)
                 @foreach($recentPosts as $post)
                   <li class="blog-post-item">
-                    <a href="{{ route('blog.show', $post->slug) }}">
+                    <a href="{{ route('blog.show', $post->slug) }}" class="post-link" data-has-pdf="{{ $post->pdf_path ? 'true' : 'false' }}" data-pdf-url="{{ $post->pdf_path ? $post->pdf_url : '' }}">
                       <figure class="blog-banner-box">
                         @if($post->featured_image)
                           <img src="{{ asset('storage/' . $post->featured_image) }}" alt="{{ $post->title }}" loading="lazy">
@@ -939,6 +939,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       - custom js link
     -->
     <script src="{{asset('assets/js/script.js')}}?v={{ time() }}"></script>
+
+    <script>
+      (function() {
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+        if (isMobile) {
+          document.addEventListener('DOMContentLoaded', function() {
+            const postLinks = document.querySelectorAll('.post-link');
+            postLinks.forEach(function(link) {
+              if (link.getAttribute('data-has-pdf') === 'true') {
+                const pdfUrl = link.getAttribute('data-pdf-url');
+                if (pdfUrl) {
+                  link.href = pdfUrl;
+                  link.target = '_blank';
+                }
+              }
+            });
+          });
+        }
+      })();
+    </script>
 
     <!--
       - ionicon link
