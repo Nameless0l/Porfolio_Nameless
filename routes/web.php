@@ -14,9 +14,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/temp', function () {
-    return view('welcome');
-})->name('home');
 // Route d'accueil
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
